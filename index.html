@@ -1,1 +1,38 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Redirecting...</title>
+</head>
 
+<body>Redirecting...</body>
+
+<script>
+const BASE_URL =
+  "https://www.appsheet.com/start/0121906a-7de0-4b99-9176-6db243587455#view=Scans_Form";
+
+const params = new URLSearchParams(window.location.search);
+
+// QR will use: ?loc=1 ... ?loc=126
+const locNum = params.get("loc");
+
+if (!locNum) {
+  document.body.innerHTML = "Missing location";
+} else {
+  const locationID = "LOC_" + String(locNum).padStart(3, "0");
+
+  const payload = {
+    LocationID: locationID
+  };
+
+  const url =
+    BASE_URL +
+    "&defaults=" +
+    encodeURIComponent(JSON.stringify(payload));
+
+  window.location.replace(url);
+}
+</script>
+
+</html>
